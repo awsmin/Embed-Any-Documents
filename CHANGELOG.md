@@ -1,4 +1,7 @@
 ## Changelog
+### V 2.7.15 - 2026-12-14
+* IMPROVED: Privacy policy content now lists the third-party viewers used and the data they receive.
+
 ### V 2.7.14 - 2026-08-07
 * FIX: Stored XSS vulnerability in the bundled PDFObject library.
 

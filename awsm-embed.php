@@ -3,7 +3,7 @@
  * Plugin Name: Embed Any Document
  * Plugin URI: http://awsm.in/embed-any-documents
  * Description: Embed Any Document WordPress plugin lets you upload and embed your documents easily in your WordPress website without any additional browser plugins like Flash or Acrobat reader. The plugin lets you choose between Google Docs Viewer and Microsoft Office Online to display your documents.
- * Version: 2.7.14
+ * Version: 2.7.15
  * Author: Awsm Innovations
  * Author URI: https://awsm.in
  * License: GPLv2
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'AWSM_EMBED_VERSION' ) ) {
-	define( 'AWSM_EMBED_VERSION', '2.7.14' );
+	define( 'AWSM_EMBED_VERSION', '2.7.15' );
 }
 
 /**
@@ -722,11 +722,23 @@ class Awsm_embed {
 			return;
 		}
 
-		$content = __( 'The third party tools we are using to display your documents easily may use cookies or similar technologies for technical purposes.These third-party services may set their own cookies on your device to provide additional functionality or integrate certain features.The use of third-party cookies is subject to the respective third party privacy and cookie policies.', 'embed-any-document' );
-
+		$content  = '<p>' . esc_html__( 'This site uses the Embed Any Document plugin to display documents. Depending on the viewer chosen for each document, the document is displayed by one of these third-party services:', 'embed-any-document' ) . '</p>';
+		$content .= '<ul>';
+		$content .= '<li>' . sprintf(
+			/* translators: %s: Google privacy policy URL. */
+			__( 'Google Docs Viewer, provided by Google LLC (<a href="%s" target="_blank" rel="noopener noreferrer">Privacy Policy</a>)', 'embed-any-document' ),
+			esc_url( 'https://policies.google.com/privacy' )
+		) . '</li>';
+		$content .= '<li>' . sprintf(
+			/* translators: %s: Microsoft privacy statement URL. */
+			__( 'Microsoft Office Online Viewer, provided by Microsoft Corporation (<a href="%s" target="_blank" rel="noopener noreferrer">Privacy Statement</a>)', 'embed-any-document' ),
+			esc_url( 'https://privacy.microsoft.com/privacystatement' )
+		) . '</li>';
+		$content .= '</ul>';
+		$content .= '<p>' . esc_html__( 'When a page with an embedded document loads, your browser connects to that service. The service receives your IP address, information about your browser and the address of the document, and may set its own cookies or use similar technologies. This data is handled under the respective service\'s own privacy and cookie policies.', 'embed-any-document' ) . '</p>';
 		wp_add_privacy_policy_content(
 			'Embed Any Document',
-			wp_kses_post( wpautop( $content, false ) )
+			wp_kses_post( $content )
 		);
 	}
 
