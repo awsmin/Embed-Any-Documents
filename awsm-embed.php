@@ -736,6 +736,8 @@ class Awsm_embed {
 		) . '</li>';
 		$content .= '</ul>';
 		$content .= '<p>' . esc_html__( 'When a page with an embedded document loads, your browser connects to that service. The service receives your IP address, information about your browser and the address of the document, and may set its own cookies or use similar technologies. This data is handled under the respective service\'s own privacy and cookie policies.', 'embed-any-document' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'If the Browser Based viewer is used for a PDF, the document is displayed by your browser directly from this site. The page also loads Google Docs Viewer as a backup, which is used if your browser cannot display the PDF and for other file types, so your browser may still connect to Google.', 'embed-any-document' ) . '</p>';
+
 		wp_add_privacy_policy_content(
 			'Embed Any Document',
 			wp_kses_post( $content )
