@@ -5,7 +5,7 @@
 **Author URI:** http://awsm.in  
 **Requires at least:** 6.0
 **Tested up to:** 7.0.3
-**Stable tag:** 2.7.14
+**Stable tag:** 2.7.15
 **License:** GPLv2  
 
 Easiest way to upload and display PDF, MS Office and more documents on your WordPress website using Google Docs Viewer or Microsoft Office Online.
@@ -99,6 +99,9 @@ The viewers (Google Docs Viewer and Microsoft Office Online) do not support loca
 Great. Send it to ead@awsm.in. We will answer it as soon as we can.
 
 ## Changelog
+
+**V 2.7.15 - 2026-12-16**
+* IMPROVED: Privacy policy content now lists the third-party viewers used and the data they receive.
 
 **V 2.7.14 - 2026-08-07**
 * FIX: Stored XSS vulnerability in the bundled PDFObject library.

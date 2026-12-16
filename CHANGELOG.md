@@ -1,5 +1,5 @@
 ## Changelog
-### V 2.7.15 - 2026-12-14
+### V 2.7.15 - 2026-12-16
 * IMPROVED: Privacy policy content now lists the third-party viewers used and the data they receive.
 
 ### V 2.7.14 - 2026-08-07
