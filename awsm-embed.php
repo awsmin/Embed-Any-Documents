@@ -577,7 +577,7 @@ class Awsm_embed {
 
 		return preg_replace_callback(
 			$pattern,
-			function( $matches ) {
+			function ( $matches ) {
 				$full_tag = $matches[1];
 
 				// ---------------------------------------------------
@@ -621,7 +621,7 @@ class Awsm_embed {
 				// ---------------------------------------------------
 				$full_tag = preg_replace_callback(
 					'/\s+style\s*=\s*(["\'])([^"\']*)\1/i',
-					function( $m ) {
+					function ( $m ) {
 						$clean_style = safecss_filter_attr( $m[2] );
 						return $clean_style ? ' style="' . $clean_style . '"' : '';
 					},
@@ -633,7 +633,7 @@ class Awsm_embed {
 				// ---------------------------------------------------
 				$full_tag = preg_replace_callback(
 					'/(\s+data-pdf-src\s*=\s*)(["\'])([^"\']*)\2/i',
-					function( $m ) {
+					function ( $m ) {
 						$prefix = $m[1];
 						$quote  = $m[2];
 						$src    = $m[3];
@@ -688,7 +688,7 @@ class Awsm_embed {
 			'ead-settings-group',
 			'ead_text',
 			array(
-				'sanitize_callback' => function( $value ) {
+				'sanitize_callback' => function ( $value ) {
 					return sanitize_text_field( wp_unslash( $value ) );
 				},
 			)
@@ -1123,14 +1123,14 @@ class Awsm_embed {
 
 register_activation_hook(
 	__FILE__,
-	function() {
+	function () {
 		Awsm_embed::get_instance()->defaults();
 	}
 );
 
 add_action(
 	'plugins_loaded',
-	function() {
+	function () {
 		if ( defined( 'EAD_PLUS' ) ) {
 			if ( ! function_exists( 'embed_doc_disable_self' ) ) {
 				/**

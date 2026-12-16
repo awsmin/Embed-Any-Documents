@@ -56,7 +56,7 @@ class Awsm_embed_Guten_blocks {
 		// This ensures the style is injected into the iframe editor used by API version 3.
 		wp_register_style(
 			'ead-block-editor-css',
-			plugins_url( 'blocks/document/editor.css', dirname( __FILE__ ) ),
+			plugins_url( 'blocks/document/editor.css', __DIR__ ),
 			array(),
 			AWSM_EMBED_VERSION,
 			'all'
@@ -65,7 +65,7 @@ class Awsm_embed_Guten_blocks {
 		register_block_type(
 			'embed-any-document/document',
 			array(
-				'attributes'      => array(
+				'attributes'           => array(
 					'className' => array(
 						'type' => 'string',
 					),
@@ -151,7 +151,7 @@ class Awsm_embed_Guten_blocks {
 		// Scripts.
 		wp_enqueue_script(
 			'ead-block-editor-js',
-			plugins_url( 'blocks/document/document-block.js', dirname( __FILE__ ) ),
+			plugins_url( 'blocks/document/document-block.js', __DIR__ ),
 			array( 'wp-blocks', 'wp-components', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-url', 'wp-api-fetch', 'lodash', 'ead_media_button', 'awsm-ead-pdf-object' ),
 			AWSM_EMBED_VERSION,
 			true
