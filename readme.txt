@@ -3,8 +3,8 @@ Contributors: awsmin
 Tags: embed documents, embed ppt, document viewer, pdf viewer, word ppt
 Author URI: http://awsm.in
 Requires at least: 6.0
-Tested up to: 7.0.3
-Stable tag: 2.7.14
+Tested up to: 7.2
+Stable tag: 2.7.15
 License: GPLv2
 
 Embed PDF, DOC, PPT and XLS documents easily on your WordPress website with the help of Google Docs Viewer or Microsoft Office Online. 
@@ -112,6 +112,10 @@ The viewers (Google Docs Viewer and Microsoft Office Online) do not support loca
 Great. Send it to ead@awsm.in. We will answer it as soon as we can.
 
 == Changelog ==
+= V 2.7.15 - 2026-12-17 =
+* IMPROVED: Privacy policy content now lists the third-party viewers used and the data they receive.
+* Code improvements.
+
 = V 2.7.14 - 2026-08-07 =
 * FIX: Stored XSS vulnerability in the bundled PDFObject library.
 
@@ -143,7 +147,7 @@ Great. Send it to ead@awsm.in. We will answer it as soon as we can.
 
 == Upgrade Notice ==
 
-= 2.7.14 =
-Security fix: patches a stored XSS vulnerability in the bundled PDFObject library. Update recommended.
+= 2.7.15 =
+Improved privacy policy content for third-party document viewers.
 
 

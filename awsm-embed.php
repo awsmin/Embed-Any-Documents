@@ -3,7 +3,7 @@
  * Plugin Name: Embed Any Document
  * Plugin URI: http://awsm.in/embed-any-documents
  * Description: Embed Any Document WordPress plugin lets you upload and embed your documents easily in your WordPress website without any additional browser plugins like Flash or Acrobat reader. The plugin lets you choose between Google Docs Viewer and Microsoft Office Online to display your documents.
- * Version: 2.7.14
+ * Version: 2.7.15
  * Author: Awsm Innovations
  * Author URI: https://awsm.in
  * License: GPLv2
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'AWSM_EMBED_VERSION' ) ) {
-	define( 'AWSM_EMBED_VERSION', '2.7.14' );
+	define( 'AWSM_EMBED_VERSION', '2.7.15' );
 }
 
 /**
@@ -577,7 +577,7 @@ class Awsm_embed {
 
 		return preg_replace_callback(
 			$pattern,
-			function( $matches ) {
+			function ( $matches ) {
 				$full_tag = $matches[1];
 
 				// ---------------------------------------------------
@@ -621,7 +621,7 @@ class Awsm_embed {
 				// ---------------------------------------------------
 				$full_tag = preg_replace_callback(
 					'/\s+style\s*=\s*(["\'])([^"\']*)\1/i',
-					function( $m ) {
+					function ( $m ) {
 						$clean_style = safecss_filter_attr( $m[2] );
 						return $clean_style ? ' style="' . $clean_style . '"' : '';
 					},
@@ -633,7 +633,7 @@ class Awsm_embed {
 				// ---------------------------------------------------
 				$full_tag = preg_replace_callback(
 					'/(\s+data-pdf-src\s*=\s*)(["\'])([^"\']*)\2/i',
-					function( $m ) {
+					function ( $m ) {
 						$prefix = $m[1];
 						$quote  = $m[2];
 						$src    = $m[3];
@@ -688,7 +688,7 @@ class Awsm_embed {
 			'ead-settings-group',
 			'ead_text',
 			array(
-				'sanitize_callback' => function( $value ) {
+				'sanitize_callback' => function ( $value ) {
 					return sanitize_text_field( wp_unslash( $value ) );
 				},
 			)
@@ -722,11 +722,25 @@ class Awsm_embed {
 			return;
 		}
 
-		$content = __( 'The third party tools we are using to display your documents easily may use cookies or similar technologies for technical purposes.These third-party services may set their own cookies on your device to provide additional functionality or integrate certain features.The use of third-party cookies is subject to the respective third party privacy and cookie policies.', 'embed-any-document' );
+		$content  = '<p>' . esc_html__( 'This site uses the Embed Any Document plugin to display documents. Depending on the viewer chosen for each document, the document is displayed by one of these third-party services:', 'embed-any-document' ) . '</p>';
+		$content .= '<ul>';
+		$content .= '<li>' . sprintf(
+			/* translators: %s: Google privacy policy URL. */
+			__( 'Google Docs Viewer, provided by Google LLC (<a href="%s" target="_blank" rel="noopener noreferrer">Privacy Policy</a>)', 'embed-any-document' ),
+			esc_url( 'https://policies.google.com/privacy' )
+		) . '</li>';
+		$content .= '<li>' . sprintf(
+			/* translators: %s: Microsoft privacy statement URL. */
+			__( 'Microsoft Office Online Viewer, provided by Microsoft Corporation (<a href="%s" target="_blank" rel="noopener noreferrer">Privacy Statement</a>)', 'embed-any-document' ),
+			esc_url( 'https://privacy.microsoft.com/privacystatement' )
+		) . '</li>';
+		$content .= '</ul>';
+		$content .= '<p>' . esc_html__( 'When a page with an embedded document loads, your browser connects to that service. The service receives your IP address, information about your browser and the address of the document, and may set its own cookies or use similar technologies. This data is handled under the respective service\'s own privacy and cookie policies.', 'embed-any-document' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'If the Browser Based viewer is used for a PDF, the document is displayed by your browser directly from this site. The page also loads Google Docs Viewer as a backup, which is used if your browser cannot display the PDF and for other file types, so your browser may still connect to Google.', 'embed-any-document' ) . '</p>';
 
 		wp_add_privacy_policy_content(
 			'Embed Any Document',
-			wp_kses_post( wpautop( $content, false ) )
+			wp_kses_post( $content )
 		);
 	}
 
@@ -1109,14 +1123,14 @@ class Awsm_embed {
 
 register_activation_hook(
 	__FILE__,
-	function() {
+	function () {
 		Awsm_embed::get_instance()->defaults();
 	}
 );
 
 add_action(
 	'plugins_loaded',
-	function() {
+	function () {
 		if ( defined( 'EAD_PLUS' ) ) {
 			if ( ! function_exists( 'embed_doc_disable_self' ) ) {
 				/**

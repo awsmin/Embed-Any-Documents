@@ -83,14 +83,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="clearfix row-2 ead-right-widget">
 					<div class="col-2">
 						<a href="https://goo.gl/V2XQOM" target="_blank">
-				   <img src="<?php echo esc_url( $this->plugin_url ); ?>images/star.gif"><?php esc_html_e( 'Like the plugin?', 'embed-any-document' ); ?><br/><?php esc_html_e( 'Rate Now!', 'embed-any-document' ); ?>
-				   </a>
+					<img src="<?php echo esc_url( $this->plugin_url ); ?>images/star.gif"><?php esc_html_e( 'Like the plugin?', 'embed-any-document' ); ?><br/><?php esc_html_e( 'Rate Now!', 'embed-any-document' ); ?>
+					</a>
 					</div>
 					<!-- .col-2 -->
 					<div class="col-2">
 						<a href="https://support.awsm.in" target="_blank">
-				   <img src="<?php echo esc_url( $this->plugin_url ); ?>images/ticket.gif"><?php esc_html_e( 'Need Help?', 'embed-any-document' ); ?><br/><?php esc_html_e( 'Open a Ticket', 'embed-any-document' ); ?>
-				   </a>
+					<img src="<?php echo esc_url( $this->plugin_url ); ?>images/ticket.gif"><?php esc_html_e( 'Need Help?', 'embed-any-document' ); ?><br/><?php esc_html_e( 'Open a Ticket', 'embed-any-document' ); ?>
+					</a>
 					</div>
 					<!-- .col-2 -->
 				</div>
